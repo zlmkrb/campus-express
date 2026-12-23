@@ -1,7 +1,7 @@
 # 浏览器端验收记录
 
-- 开始时间：2026-12-23T13:50:16.916Z
-- 结束时间：2026-12-23T13:50:32.378Z
+- 开始时间：2026-12-23T17:00:12.388Z
+- 结束时间：2026-12-23T17:00:26.066Z
 - 浏览器：Edg/159.0.4402.78
 - 运行环境：Win32
 - 视口：1920×1080、1366×768、1024×768、390×844 (mobile emulation)
@@ -11,16 +11,16 @@
 ## 检查明细
 
 1. 通过 — 学生登录进入工作台
-2. 通过 — 学生页面提交申请成功生成待派单（{"id":"DD202612230007","studentId":1,"studentName":"李同学","phone":"13800000201","dorm":"12栋305","parcelId":"PK202612230001","waybill":"SF13800002001","courier":"顺丰速运","ptype":"小件","station":"东校区菜鸟驿站","runnerId":null,"runnerName":null,"fee":3,"status":"待派单","pickupCode":null,"remark":"浏览器端到端验收","createTime":"2026-12-23 21:50:19","completeTime":null,"parcelStatus":"已登记"}）
+2. 通过 — 学生页面提交申请成功生成待派单（{"id":"DD202612240001","studentId":1,"studentName":"李同学","phone":"13800000201","dorm":"12栋305","parcelId":"PK202612230001","waybill":"SF13800002001","courier":"顺丰速运","ptype":"小件","station":"东校区菜鸟驿站","runnerId":null,"runnerName":null,"fee":3,"status":"待派单","pickupCode":null,"remark":"浏览器端到端验收","createTime":"2026-12-24 01:00:14","completeTime":null,"parcelStatus":"已登记"}）
 3. 通过 — 服务端按小件计价 3.00 元（fee=3）
-4. 通过 — 代取员接单后订单变为已派单并绑定本人（{"id":"DD202612230007","studentId":1,"studentName":"李同学","phone":"13800000201","dorm":"12栋305","parcelId":"PK202612230001","waybill":"SF13800002001","courier":"顺丰速运","ptype":"小件","station":"东校区菜鸟驿站","runnerId":2,"runnerName":"王代取","fee":3,"status":"已派单","pickupCode":null,"remark":"浏览器端到端验收","createTime":"2026-12-23 21:50:19","completeTime":null,"parcelStatus":"已登记","dispatch":{"id":7,"time":"2026-12-23 21:50:20","status":"已派单","runnerName":"王代取"},"handovers":[],"bill":null}）
-5. 通过 — 站点确认后弹出 6 位核验码（verifyCode=394570）
+4. 通过 — 代取员接单后订单变为已派单并绑定本人（{"id":"DD202612240001","studentId":1,"studentName":"李同学","phone":"13800000201","dorm":"12栋305","parcelId":"PK202612230001","waybill":"SF13800002001","courier":"顺丰速运","ptype":"小件","station":"东校区菜鸟驿站","runnerId":2,"runnerName":"王代取","fee":3,"status":"已派单","pickupCode":null,"remark":"浏览器端到端验收","createTime":"2026-12-24 01:00:14","completeTime":null,"parcelStatus":"已登记","dispatch":{"id":7,"time":"2026-12-24 01:00:15","status":"已派单","runnerName":"王代取"},"handovers":[],"bill":null}）
+5. 通过 — 站点确认后弹出 6 位核验码（verifyCode=773138）
 6. 通过 — 核验弹窗预填订单包裹单号且允许修改（SF13800002001）
 7. 通过 — 核验通过后订单进入中转中（中转中）
-8. 通过 — 送达后取件码只对下单学生可见（pickupCode=676939）
-9. 通过 — 学生凭码签收后自动生成待结算账单（orderId=DD202612230007）
-10. 通过 — 管理员端可看到待结算账单（{"id":"JS202612230001","orderId":"DD202612230007","studentName":"李同学","runnerName":"王代取","fee":3,"runnerShare":2.4,"platformFee":0.6,"status":"待结算","createTime":"2026-12-23 21:50:24","settleTime":null}）
-11. 通过 — 管理员确认结算后账单已结算（billId=JS202612230001）
+8. 通过 — 送达后取件码只对下单学生可见（pickupCode=575758）
+9. 通过 — 学生凭码签收后自动生成待结算账单（orderId=DD202612240001）
+10. 通过 — 管理员端可看到待结算账单（{"id":"JS202612240001","orderId":"DD202612240001","studentName":"李同学","runnerName":"王代取","fee":3,"runnerShare":2.4,"platformFee":0.6,"status":"待结算","createTime":"2026-12-24 01:00:18","settleTime":null}）
+11. 通过 — 管理员确认结算后账单已结算（billId=JS202612240001）
 12. 通过 — 1920×1080 管理员工作台 无页面级横向溢出（{"innerWidth":1920,"clientWidth":1920,"scrollWidth":1920,"bodyWidth":1920}）
 13. 通过 — 1920×1080 工作台展示四张统计卡
 14. 通过 — 1366×768 学生工作台 无页面级横向溢出（{"innerWidth":1366,"clientWidth":1366,"scrollWidth":1366,"bodyWidth":1366}）

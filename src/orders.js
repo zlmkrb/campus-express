@@ -17,6 +17,11 @@ const ORDER_SELECT = `
   LEFT JOIN user r ON r.user_id = o.runner_id
 `;
 
+const ORDER_FILTER_GROUPS = {
+  进行中: ['已派单', '待核验', '中转中', '待签收'],
+  历史订单: ['已完成', '已取消'],
+};
+
 function money(value) {
   return Number(Number(value || 0).toFixed(2));
 }
@@ -106,8 +111,14 @@ export function listOrders(db, user, options = {}, secret = null) {
     params.push(options.station);
   }
   if (options.status) {
-    where.push('o.status = ?');
-    params.push(options.status);
+    const group = ORDER_FILTER_GROUPS[options.status];
+    if (group) {
+      where.push(`o.status IN (${group.map(() => '?').join(', ')})`);
+      params.push(...group);
+    } else {
+      where.push('o.status = ?');
+      params.push(options.status);
+    }
   }
   if (options.keyword) {
     const term = escapeLike(options.keyword);

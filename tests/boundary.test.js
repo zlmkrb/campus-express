@@ -104,6 +104,14 @@ test('订单列表按角色和条件过滤，通知归属校验正确', async ()
   assert.equal(my.status, 200);
   assert.ok(my.body.data.every((order) => order.studentId === 1));
   assert.ok(my.body.data.some((order) => order.id === 'DD202612230005'));
+  const active = await ctx.api('GET', '/api/orders?scope=my&status=进行中', { token: student });
+  assert.equal(active.status, 200);
+  assert.ok(active.body.data.length > 0);
+  assert.ok(active.body.data.every((order) => ['已派单', '待核验', '中转中', '待签收'].includes(order.status)));
+  const history = await ctx.api('GET', '/api/orders?scope=my&status=历史订单', { token: student });
+  assert.equal(history.status, 200);
+  assert.ok(history.body.data.length > 0);
+  assert.ok(history.body.data.every((order) => ['已完成', '已取消'].includes(order.status)));
 
   const hall = await ctx.api('GET', '/api/orders?scope=hall', { token: runner });
   assert.equal(hall.status, 200);

@@ -462,18 +462,21 @@ async function renderRoute() {
   }
 }
 
-function statCardsHtml(cards) {
+function statCardsHtml(cards, options = {}) {
+  const clickable = options.clickable === true;
   const icons = { awaiting: 'clock', active: 'truck', history: 'clipboard', spent: 'wallet', hall: 'inbox', verify: 'scan', handover: 'swap', settled: 'wallet', pending: 'clock', registered: 'box', waitingHandover: 'swap', waitingVerify: 'scan', handedOver: 'check', users: 'users', orders: 'list', parcels: 'box', pendingSettlement: 'receipt', totalFee: 'receipt', totalRunner: 'wallet', totalPlatform: 'chart', pendingAmount: 'clock' };
   return `<section class="stat-grid">${cards.map((card, index) => {
     const isMoney = String(card.label).includes('元');
-    return `<article class="stat-card">
+    const tag = clickable ? 'button' : 'article';
+    const clickAttrs = clickable ? ` type="button" data-action="stat-card" data-key="${esc(card.key)}" title="点击查看相关明细"` : '';
+    return `<${tag} class="stat-card${clickable ? ' stat-card-click' : ''}"${clickAttrs}>
       <div>
         <div class="stat-label">${esc(card.label)}</div>
         <div class="stat-value">${isMoney ? cardValue(card) : esc(cardValue(card))}</div>
-        <div class="stat-hint">${esc(card.hint || '')}</div>
+        <div class="stat-hint">${esc(card.hint || '')}${clickable ? ' · 点击查看' : ''}</div>
       </div>
       <div class="stat-icon tone-${index % 4}">${icon(icons[card.key] || 'chart', 20)}</div>
-    </article>`;
+    </${tag}>`;
   }).join('')}</section>`;
 }
 
@@ -608,7 +611,7 @@ async function renderDashboard() {
       ${billsTable(data.recentBills || [])}
     </section>`;
   }
-  return statCardsHtml(data.cards || []) + body;
+  return statCardsHtml(data.cards || [], { clickable: true }) + body;
 }
 
 function parcelMiniTable(parcels) {
@@ -719,7 +722,7 @@ async function renderStudentOrders() {
   const f = filters.studentOrders;
   const orders = await request('GET', `/api/orders${queryString({ scope: 'my', status: f.status, keyword: f.keyword })}`);
   const filtersForm = `<form class="filter-bar" data-form="student-orders-filter">
-    <select class="select" name="status" aria-label="按状态筛选">${options(state.meta?.orderStatuses || DEFAULT_META.orderStatuses, f.status, '全部状态')}</select>
+    <select class="select" name="status" aria-label="按状态筛选">${options(['进行中', '历史订单', ...(state.meta?.orderStatuses || DEFAULT_META.orderStatuses)], f.status, '全部状态')}</select>
     <input class="input grow" type="search" name="keyword" value="${esc(f.keyword)}" placeholder="搜索订单号 / 包裹单号" aria-label="搜索订单">
     <button class="btn" type="submit">${icon('search', 15)}筛选</button>
     <button class="btn btn-link" type="button" data-action="reset-filter" data-filter="studentOrders">重置</button>
@@ -1312,6 +1315,40 @@ function clearFilter(key) {
   for (const field of Object.keys(filters[key])) filters[key][field] = '';
 }
 
+function openStatCard(key) {
+  const role = state.user.role;
+  if (role === '学生') {
+    const status = { awaiting: '待派单', active: '进行中', history: '历史订单', spent: '已完成' }[key];
+    if (!status) return;
+    filters.studentOrders = { status, keyword: '' };
+    go('/student/orders');
+    return;
+  }
+  if (role === '代取员') {
+    const path = { hall: '/runner/hall', verify: '/runner/verify', handover: '/runner/handover', settled: '/runner/settle' }[key];
+    if (path) go(path);
+    return;
+  }
+  if (role === '站点员') {
+    if (key === 'registered' || key === 'handedOver') {
+      filters.parcels = { status: key === 'registered' ? '已登记' : '已交接', station: '', keyword: '' };
+      go('/station/parcels');
+    } else if (key === 'waitingHandover' || key === 'waitingVerify') {
+      go('/station/handover');
+    }
+    return;
+  }
+  if (role === '管理员') {
+    if (key === 'users') go('/admin/users');
+    else if (key === 'orders') go('/admin/orders');
+    else if (key === 'parcels') go('/station/parcels');
+    else if (key === 'pendingSettlement') {
+      filters.bills = { status: '待结算' };
+      go('/settlement');
+    }
+  }
+}
+
 async function handleClick(event) {
   const actionEl = event.target.closest('[data-action]');
   if (!actionEl) return;
@@ -1324,6 +1361,10 @@ async function handleClick(event) {
   }
   if (action === 'retry') {
     await renderRoute();
+    return;
+  }
+  if (action === 'stat-card') {
+    openStatCard(actionEl.dataset.key);
     return;
   }
   if (action === 'toggle-menu') {

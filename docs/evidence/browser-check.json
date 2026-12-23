@@ -1,7 +1,7 @@
 {
-  "startedAt": "2026-12-23T13:50:16.916Z",
-  "finishedAt": "2026-12-23T13:50:32.378Z",
-  "baseUrl": "http://127.0.0.1:3385",
+  "startedAt": "2026-12-23T17:00:12.388Z",
+  "finishedAt": "2026-12-23T17:00:26.066Z",
+  "baseUrl": "http://127.0.0.1:3531",
   "browser": "Edg/159.0.4402.78",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
   "platform": "Win32",
@@ -20,7 +20,7 @@
     {
       "name": "学生页面提交申请成功生成待派单",
       "ok": true,
-      "detail": "{\"id\":\"DD202612230007\",\"studentId\":1,\"studentName\":\"李同学\",\"phone\":\"13800000201\",\"dorm\":\"12栋305\",\"parcelId\":\"PK202612230001\",\"waybill\":\"SF13800002001\",\"courier\":\"顺丰速运\",\"ptype\":\"小件\",\"station\":\"东校区菜鸟驿站\",\"runnerId\":null,\"runnerName\":null,\"fee\":3,\"status\":\"待派单\",\"pickupCode\":null,\"remark\":\"浏览器端到端验收\",\"createTime\":\"2026-12-23 21:50:19\",\"completeTime\":null,\"parcelStatus\":\"已登记\"}"
+      "detail": "{\"id\":\"DD202612240001\",\"studentId\":1,\"studentName\":\"李同学\",\"phone\":\"13800000201\",\"dorm\":\"12栋305\",\"parcelId\":\"PK202612230001\",\"waybill\":\"SF13800002001\",\"courier\":\"顺丰速运\",\"ptype\":\"小件\",\"station\":\"东校区菜鸟驿站\",\"runnerId\":null,\"runnerName\":null,\"fee\":3,\"status\":\"待派单\",\"pickupCode\":null,\"remark\":\"浏览器端到端验收\",\"createTime\":\"2026-12-24 01:00:14\",\"completeTime\":null,\"parcelStatus\":\"已登记\"}"
     },
     {
       "name": "服务端按小件计价 3.00 元",
@@ -30,12 +30,12 @@
     {
       "name": "代取员接单后订单变为已派单并绑定本人",
       "ok": true,
-      "detail": "{\"id\":\"DD202612230007\",\"studentId\":1,\"studentName\":\"李同学\",\"phone\":\"13800000201\",\"dorm\":\"12栋305\",\"parcelId\":\"PK202612230001\",\"waybill\":\"SF13800002001\",\"courier\":\"顺丰速运\",\"ptype\":\"小件\",\"station\":\"东校区菜鸟驿站\",\"runnerId\":2,\"runnerName\":\"王代取\",\"fee\":3,\"status\":\"已派单\",\"pickupCode\":null,\"remark\":\"浏览器端到端验收\",\"createTime\":\"2026-12-23 21:50:19\",\"completeTime\":null,\"parcelStatus\":\"已登记\",\"dispatch\":{\"id\":7,\"time\":\"2026-12-23 21:50:20\",\"status\":\"已派单\",\"runnerName\":\"王代取\"},\"handovers\":[],\"bill\":null}"
+      "detail": "{\"id\":\"DD202612240001\",\"studentId\":1,\"studentName\":\"李同学\",\"phone\":\"13800000201\",\"dorm\":\"12栋305\",\"parcelId\":\"PK202612230001\",\"waybill\":\"SF13800002001\",\"courier\":\"顺丰速运\",\"ptype\":\"小件\",\"station\":\"东校区菜鸟驿站\",\"runnerId\":2,\"runnerName\":\"王代取\",\"fee\":3,\"status\":\"已派单\",\"pickupCode\":null,\"remark\":\"浏览器端到端验收\",\"createTime\":\"2026-12-24 01:00:14\",\"completeTime\":null,\"parcelStatus\":\"已登记\",\"dispatch\":{\"id\":7,\"time\":\"2026-12-24 01:00:15\",\"status\":\"已派单\",\"runnerName\":\"王代取\"},\"handovers\":[],\"bill\":null}"
     },
     {
       "name": "站点确认后弹出 6 位核验码",
       "ok": true,
-      "detail": "verifyCode=394570"
+      "detail": "verifyCode=773138"
     },
     {
       "name": "核验弹窗预填订单包裹单号且允许修改",
@@ -50,22 +50,22 @@
     {
       "name": "送达后取件码只对下单学生可见",
       "ok": true,
-      "detail": "pickupCode=676939"
+      "detail": "pickupCode=575758"
     },
     {
       "name": "学生凭码签收后自动生成待结算账单",
       "ok": true,
-      "detail": "orderId=DD202612230007"
+      "detail": "orderId=DD202612240001"
     },
     {
       "name": "管理员端可看到待结算账单",
       "ok": true,
-      "detail": "{\"id\":\"JS202612230001\",\"orderId\":\"DD202612230007\",\"studentName\":\"李同学\",\"runnerName\":\"王代取\",\"fee\":3,\"runnerShare\":2.4,\"platformFee\":0.6,\"status\":\"待结算\",\"createTime\":\"2026-12-23 21:50:24\",\"settleTime\":null}"
+      "detail": "{\"id\":\"JS202612240001\",\"orderId\":\"DD202612240001\",\"studentName\":\"李同学\",\"runnerName\":\"王代取\",\"fee\":3,\"runnerShare\":2.4,\"platformFee\":0.6,\"status\":\"待结算\",\"createTime\":\"2026-12-24 01:00:18\",\"settleTime\":null}"
     },
     {
       "name": "管理员确认结算后账单已结算",
       "ok": true,
-      "detail": "billId=JS202612230001"
+      "detail": "billId=JS202612240001"
     },
     {
       "name": "1920×1080 管理员工作台 无页面级横向溢出",
@@ -239,9 +239,9 @@
       "path": "docs/screenshots/compat_390_student_pickup.png"
     }
   ],
-  "orderId": "DD202612230007",
-  "verifyCode": "394570",
-  "pickupCode": "676939",
+  "orderId": "DD202612240001",
+  "verifyCode": "773138",
+  "pickupCode": "575758",
   "passed": 24,
   "total": 24,
   "consoleErrors": []

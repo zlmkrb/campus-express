@@ -1,0 +1,828 @@
+{
+  "startedAt": "2026-12-23T16:59:50.010Z",
+  "finishedAt": "2026-12-23T16:59:50.593Z",
+  "database": "隔离临时 SQLite 数据库（由 startIsolatedServer 创建，测试后销毁）",
+  "totalDatasets": 10,
+  "passedDatasets": 10,
+  "failedDatasets": 0,
+  "totalChecks": 124,
+  "failedChecks": 0,
+  "datasets": [
+    {
+      "id": "S01",
+      "title": "小件全生命周期主链",
+      "dataset": {
+        "parcel": "顺丰速运 / 东校区菜鸟驿站 / 小件",
+        "student": "student01（李同学）",
+        "runner": "runner03（王代取）"
+      },
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "label": "站点员登记包裹 SF20261224S01 成功",
+          "ok": true,
+          "actual": "201，PK202612240001，状态=已登记"
+        },
+        {
+          "label": "student01 下单成功，状态待派单",
+          "ok": true,
+          "actual": "DD202612240001，待派单，fee=3"
+        },
+        {
+          "label": "按小件计价 3.00 元",
+          "ok": true,
+          "actual": "fee=3"
+        },
+        {
+          "label": "runner03 接单成功，状态已派单",
+          "ok": true,
+          "actual": "已派单，runnerId=2"
+        },
+        {
+          "label": "站点交接确认后状态待核验，返回 6 位核验码",
+          "ok": true,
+          "actual": "待核验，verifyCode=773138"
+        },
+        {
+          "label": "包裹状态同步为已交接，存在站点交接记录",
+          "ok": true,
+          "actual": "parcel=已交接，handovers=1"
+        },
+        {
+          "label": "代取员输入正确单号与核验码后进入中转中",
+          "ok": true,
+          "actual": "中转中"
+        },
+        {
+          "label": "核验通过后代取员拿到中转中详情",
+          "ok": true,
+          "actual": "runnerId=2"
+        },
+        {
+          "label": "代取员送达后状态待签收，生成配送交接",
+          "ok": true,
+          "actual": "待签收，handovers=2"
+        },
+        {
+          "label": "送达后取件码为 6 位，且只对下单学生可见",
+          "ok": true,
+          "actual": "student pickupCode=693929"
+        },
+        {
+          "label": "代取员查看同一订单时取件码为 null",
+          "ok": true,
+          "actual": "null"
+        },
+        {
+          "label": "学生凭码签收后订单已完成",
+          "ok": true,
+          "actual": "200，已完成"
+        },
+        {
+          "label": "签收后包裹已签收并自动生成待结算账单",
+          "ok": true,
+          "actual": "parcel=已签收，bill=待结算"
+        },
+        {
+          "label": "账单金额拆分正确",
+          "ok": true,
+          "actual": "fee=3，runnerShare=2.4，platformFee=0.6"
+        },
+        {
+          "label": "completeTime 已写入",
+          "ok": true,
+          "actual": "2026-12-24 00:59:50"
+        },
+        {
+          "label": "一单一结：同一订单仅 1 张账单",
+          "ok": true,
+          "actual": "bill rows=1"
+        },
+        {
+          "label": "管理员确认结算后账单状态已结算",
+          "ok": true,
+          "actual": "200，已结算"
+        },
+        {
+          "label": "重复结算被拒绝并返回 409",
+          "ok": true,
+          "actual": "409 该账单已结算，请勿重复操作"
+        },
+        {
+          "label": "送达节点写入通知并包含取件码",
+          "ok": true,
+          "actual": "notices=11"
+        }
+      ],
+      "data": {
+        "waybill": "SF20261224S01",
+        "parcelId": "PK202612240001",
+        "orderId": "DD202612240001",
+        "student": "student01",
+        "runner": "runner03",
+        "verifyCode": "773138",
+        "pickupCode": "693929",
+        "billId": "JS202612240001"
+      }
+    },
+    {
+      "id": "S02",
+      "title": "中件全生命周期（张代取接单）",
+      "dataset": {
+        "parcel": "中通快递 / 西校区快递中心 / 中件",
+        "student": "student02（陈同学）",
+        "runner": "runner07（张代取）"
+      },
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "label": "站点员登记包裹 SF20261224S02 成功",
+          "ok": true,
+          "actual": "201，PK202612240002，状态=已登记"
+        },
+        {
+          "label": "student02 下单成功，状态待派单",
+          "ok": true,
+          "actual": "DD202612240002，待派单，fee=3.5"
+        },
+        {
+          "label": "按中件计价 3.50 元",
+          "ok": true,
+          "actual": "fee=3.5"
+        },
+        {
+          "label": "runner07 接单成功，状态已派单",
+          "ok": true,
+          "actual": "已派单，runnerId=3"
+        },
+        {
+          "label": "站点交接确认后状态待核验，返回 6 位核验码",
+          "ok": true,
+          "actual": "待核验，verifyCode=887451"
+        },
+        {
+          "label": "包裹状态同步为已交接，存在站点交接记录",
+          "ok": true,
+          "actual": "parcel=已交接，handovers=1"
+        },
+        {
+          "label": "代取员输入正确单号与核验码后进入中转中",
+          "ok": true,
+          "actual": "中转中"
+        },
+        {
+          "label": "核验通过后代取员拿到中转中详情",
+          "ok": true,
+          "actual": "runnerId=3"
+        },
+        {
+          "label": "代取员送达后状态待签收，生成配送交接",
+          "ok": true,
+          "actual": "待签收，handovers=2"
+        },
+        {
+          "label": "送达后取件码为 6 位，且只对下单学生可见",
+          "ok": true,
+          "actual": "student pickupCode=603018"
+        },
+        {
+          "label": "代取员查看同一订单时取件码为 null",
+          "ok": true,
+          "actual": "null"
+        },
+        {
+          "label": "学生凭码签收后订单已完成",
+          "ok": true,
+          "actual": "200，已完成"
+        },
+        {
+          "label": "签收后包裹已签收并自动生成待结算账单",
+          "ok": true,
+          "actual": "parcel=已签收，bill=待结算"
+        },
+        {
+          "label": "账单金额拆分正确",
+          "ok": true,
+          "actual": "fee=3.5，runnerShare=2.8，platformFee=0.7"
+        },
+        {
+          "label": "completeTime 已写入",
+          "ok": true,
+          "actual": "2026-12-24 00:59:50"
+        },
+        {
+          "label": "一单一结：同一订单仅 1 张账单",
+          "ok": true,
+          "actual": "bill rows=1"
+        },
+        {
+          "label": "管理员确认结算后账单状态已结算",
+          "ok": true,
+          "actual": "200，已结算"
+        },
+        {
+          "label": "重复结算被拒绝并返回 409",
+          "ok": true,
+          "actual": "409 该账单已结算，请勿重复操作"
+        },
+        {
+          "label": "送达节点写入通知并包含取件码",
+          "ok": true,
+          "actual": "notices=6"
+        }
+      ],
+      "data": {
+        "waybill": "SF20261224S02",
+        "parcelId": "PK202612240002",
+        "orderId": "DD202612240002",
+        "student": "student02",
+        "runner": "runner07",
+        "verifyCode": "887451",
+        "pickupCode": "603018",
+        "billId": "JS202612240002"
+      }
+    },
+    {
+      "id": "S03",
+      "title": "大件全生命周期（4 元档）",
+      "dataset": {
+        "parcel": "京东物流 / 东校区菜鸟驿站 / 大件",
+        "student": "student03（刘同学）",
+        "runner": "runner03（王代取）"
+      },
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "label": "站点员登记包裹 SF20261224S03 成功",
+          "ok": true,
+          "actual": "201，PK202612240003，状态=已登记"
+        },
+        {
+          "label": "student03 下单成功，状态待派单",
+          "ok": true,
+          "actual": "DD202612240003，待派单，fee=4"
+        },
+        {
+          "label": "按大件计价 4.00 元",
+          "ok": true,
+          "actual": "fee=4"
+        },
+        {
+          "label": "runner03 接单成功，状态已派单",
+          "ok": true,
+          "actual": "已派单，runnerId=2"
+        },
+        {
+          "label": "站点交接确认后状态待核验，返回 6 位核验码",
+          "ok": true,
+          "actual": "待核验，verifyCode=123118"
+        },
+        {
+          "label": "包裹状态同步为已交接，存在站点交接记录",
+          "ok": true,
+          "actual": "parcel=已交接，handovers=1"
+        },
+        {
+          "label": "代取员输入正确单号与核验码后进入中转中",
+          "ok": true,
+          "actual": "中转中"
+        },
+        {
+          "label": "核验通过后代取员拿到中转中详情",
+          "ok": true,
+          "actual": "runnerId=2"
+        },
+        {
+          "label": "代取员送达后状态待签收，生成配送交接",
+          "ok": true,
+          "actual": "待签收，handovers=2"
+        },
+        {
+          "label": "送达后取件码为 6 位，且只对下单学生可见",
+          "ok": true,
+          "actual": "student pickupCode=308521"
+        },
+        {
+          "label": "代取员查看同一订单时取件码为 null",
+          "ok": true,
+          "actual": "null"
+        },
+        {
+          "label": "学生凭码签收后订单已完成",
+          "ok": true,
+          "actual": "200，已完成"
+        },
+        {
+          "label": "签收后包裹已签收并自动生成待结算账单",
+          "ok": true,
+          "actual": "parcel=已签收，bill=待结算"
+        },
+        {
+          "label": "账单金额拆分正确",
+          "ok": true,
+          "actual": "fee=4，runnerShare=3.2，platformFee=0.8"
+        },
+        {
+          "label": "completeTime 已写入",
+          "ok": true,
+          "actual": "2026-12-24 00:59:50"
+        },
+        {
+          "label": "一单一结：同一订单仅 1 张账单",
+          "ok": true,
+          "actual": "bill rows=1"
+        },
+        {
+          "label": "管理员确认结算后账单状态已结算",
+          "ok": true,
+          "actual": "200，已结算"
+        },
+        {
+          "label": "重复结算被拒绝并返回 409",
+          "ok": true,
+          "actual": "409 该账单已结算，请勿重复操作"
+        },
+        {
+          "label": "送达节点写入通知并包含取件码",
+          "ok": true,
+          "actual": "notices=6"
+        }
+      ],
+      "data": {
+        "waybill": "SF20261224S03",
+        "parcelId": "PK202612240003",
+        "orderId": "DD202612240003",
+        "student": "student03",
+        "runner": "runner03",
+        "verifyCode": "123118",
+        "pickupCode": "308521",
+        "billId": "JS202612240003"
+      }
+    },
+    {
+      "id": "S04",
+      "title": "易碎品取消后重新申请同一包裹",
+      "dataset": {
+        "parcel": "圆通速递 / 西校区快递中心 / 易碎品",
+        "student": "student04（周同学）"
+      },
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "label": "站点员登记包裹 SF20261224S04 成功",
+          "ok": true,
+          "actual": "201，PK202612240004，状态=已登记"
+        },
+        {
+          "label": "student04 下单成功，状态待派单",
+          "ok": true,
+          "actual": "DD202612240004，待派单，fee=4"
+        },
+        {
+          "label": "易碎品按 4.00 元计价",
+          "ok": true,
+          "actual": "fee=4"
+        },
+        {
+          "label": "待派单订单可取消为已取消",
+          "ok": true,
+          "actual": "200，已取消"
+        },
+        {
+          "label": "取消后同一包裹重新出现在可申请列表",
+          "ok": true,
+          "actual": "available=true"
+        },
+        {
+          "label": "同一包裹可重新提交新订单且旧订单仍为已取消",
+          "ok": true,
+          "actual": "201，DD202612240005"
+        },
+        {
+          "label": "旧订单仍可查询且保持已取消",
+          "ok": true,
+          "actual": "200，已取消"
+        }
+      ],
+      "data": {
+        "waybill": "SF20261224S04",
+        "parcelId": "PK202612240004",
+        "orderId": "DD202612240005",
+        "student": "student04",
+        "cancelledOrderId": "DD202612240004"
+      }
+    },
+    {
+      "id": "S05",
+      "title": "两名代取员并发抢同一单",
+      "dataset": {
+        "parcel": "中通快递 / 东校区菜鸟驿站 / 小件",
+        "student": "student05（吴同学）",
+        "runners": "runner03 + runner07"
+      },
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "label": "站点员登记包裹 SF20261224S05 成功",
+          "ok": true,
+          "actual": "201，PK202612240005，状态=已登记"
+        },
+        {
+          "label": "student05 下单成功，状态待派单",
+          "ok": true,
+          "actual": "DD202612240006，待派单，fee=3"
+        },
+        {
+          "label": "并发接单恰好一个成功、一个 409 冲突",
+          "ok": true,
+          "actual": "statuses=200,409"
+        },
+        {
+          "label": "订单只绑定一名代取员且状态为已派单",
+          "ok": true,
+          "actual": "已派单，王代取"
+        },
+        {
+          "label": "订单详情只出现一条派单记录",
+          "ok": true,
+          "actual": "{\"id\":10,\"time\":\"2026-12-24 00:59:50\",\"status\":\"已派单\",\"runnerName\":\"王代取\"}"
+        },
+        {
+          "label": "dispatch 表内该订单只有 1 行（唯一约束）",
+          "ok": true,
+          "actual": "rows=1"
+        },
+        {
+          "label": "再次抢单仍返回 409，不覆盖已绑定代取员",
+          "ok": true,
+          "actual": "409 该订单已被接取或状态已变更，请刷新列表"
+        }
+      ],
+      "data": {
+        "waybill": "SF20261224S05",
+        "parcelId": "PK202612240005",
+        "orderId": "DD202612240006",
+        "student": "student05",
+        "winner": "runner03（王代取）"
+      }
+    },
+    {
+      "id": "S06",
+      "title": "错误单号与错误核验码拦截",
+      "dataset": {
+        "parcel": "京东物流 / 东校区菜鸟驿站 / 中件",
+        "student": "student04（周同学）",
+        "runner": "runner03（王代取）"
+      },
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "label": "站点员登记包裹 SF20261224S06 成功",
+          "ok": true,
+          "actual": "201，PK202612240006，状态=已登记"
+        },
+        {
+          "label": "student04 下单成功，状态待派单",
+          "ok": true,
+          "actual": "DD202612240007，待派单，fee=3.5"
+        },
+        {
+          "label": "runner03 接单成功，状态已派单",
+          "ok": true,
+          "actual": "已派单，runnerId=2"
+        },
+        {
+          "label": "站点交接确认后状态待核验，返回 6 位核验码",
+          "ok": true,
+          "actual": "待核验，verifyCode=859285"
+        },
+        {
+          "label": "包裹状态同步为已交接，存在站点交接记录",
+          "ok": true,
+          "actual": "parcel=已交接，handovers=1"
+        },
+        {
+          "label": "错误快递单号返回 400 且提示单号不一致",
+          "ok": true,
+          "actual": "400 单号与订单不一致，核验不通过"
+        },
+        {
+          "label": "错误单号后订单状态保持待核验",
+          "ok": true,
+          "actual": "待核验"
+        },
+        {
+          "label": "错误核验码返回 400 且提示核验码错误",
+          "ok": true,
+          "actual": "400 核验码错误，请向站点确认后重试"
+        },
+        {
+          "label": "错误核验码后订单状态仍保持待核验",
+          "ok": true,
+          "actual": "待核验"
+        },
+        {
+          "label": "非承接代取员不能核验该订单（403）",
+          "ok": true,
+          "actual": "403 只能核验本人承接的订单"
+        },
+        {
+          "label": "代取员输入正确单号与核验码后进入中转中",
+          "ok": true,
+          "actual": "中转中"
+        },
+        {
+          "label": "正确单号与正确核验码可进入中转中",
+          "ok": true,
+          "actual": "中转中"
+        }
+      ],
+      "data": {
+        "waybill": "SF20261224S06",
+        "parcelId": "PK202612240006",
+        "orderId": "DD202612240007",
+        "student": "student04",
+        "runner": "runner03",
+        "verifyCode": "859285"
+      }
+    },
+    {
+      "id": "S07",
+      "title": "取件码可见性与错误取件码",
+      "dataset": {
+        "parcel": "韵达快递 / 东校区菜鸟驿站 / 小件",
+        "student": "student03（刘同学）",
+        "runner": "runner07（张代取）"
+      },
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "label": "站点员登记包裹 SF20261224S07 成功",
+          "ok": true,
+          "actual": "201，PK202612240007，状态=已登记"
+        },
+        {
+          "label": "student03 下单成功，状态待派单",
+          "ok": true,
+          "actual": "DD202612240008，待派单，fee=3"
+        },
+        {
+          "label": "runner07 接单成功，状态已派单",
+          "ok": true,
+          "actual": "已派单，runnerId=3"
+        },
+        {
+          "label": "站点交接确认后状态待核验，返回 6 位核验码",
+          "ok": true,
+          "actual": "待核验，verifyCode=479618"
+        },
+        {
+          "label": "包裹状态同步为已交接，存在站点交接记录",
+          "ok": true,
+          "actual": "parcel=已交接，handovers=1"
+        },
+        {
+          "label": "代取员输入正确单号与核验码后进入中转中",
+          "ok": true,
+          "actual": "中转中"
+        },
+        {
+          "label": "代取员送达后状态待签收，生成配送交接",
+          "ok": true,
+          "actual": "待签收，handovers=2"
+        },
+        {
+          "label": "取件码只对下单学生返回，代取员/管理员为 null",
+          "ok": true,
+          "actual": "student=678185，runner=null，admin=null"
+        },
+        {
+          "label": "错误取件码签收返回 400 且提示取件码错误",
+          "ok": true,
+          "actual": "400 取件码错误，请核对后重试"
+        },
+        {
+          "label": "错误取件码后订单仍为待签收",
+          "ok": true,
+          "actual": "待签收"
+        },
+        {
+          "label": "正确取件码签收成功，订单完成并生成待结算账单",
+          "ok": true,
+          "actual": "200，已完成"
+        },
+        {
+          "label": "签收后 complete_time 与包裹已签收",
+          "ok": true,
+          "actual": "2026-12-24 00:59:50，已签收"
+        }
+      ],
+      "data": {
+        "waybill": "SF20261224S07",
+        "parcelId": "PK202612240007",
+        "orderId": "DD202612240008",
+        "student": "student03",
+        "runner": "runner07",
+        "verifyCode": "479618",
+        "pickupCode": "678185"
+      }
+    },
+    {
+      "id": "S08",
+      "title": "管理员启停用户与重复账号",
+      "dataset": {
+        "syntheticUser": "scenario_s08 / S08@Test2026"
+      },
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "label": "管理员可新增用户，返回 201",
+          "ok": true,
+          "actual": "201，scenario_s08"
+        },
+        {
+          "label": "新增用户响应不包含 password 字段",
+          "ok": true,
+          "actual": "id,name,account,role,phone,status,createTime"
+        },
+        {
+          "label": "新增用户可正常登录",
+          "ok": true,
+          "actual": "200"
+        },
+        {
+          "label": "管理员停用用户成功",
+          "ok": true,
+          "actual": "200，停用"
+        },
+        {
+          "label": "停用账号登录返回 403",
+          "ok": true,
+          "actual": "403 账号已停用，请联系管理员"
+        },
+        {
+          "label": "管理员启用用户成功",
+          "ok": true,
+          "actual": "200"
+        },
+        {
+          "label": "启用后账号可以再次登录",
+          "ok": true,
+          "actual": "200"
+        },
+        {
+          "label": "重复账号新增返回 409",
+          "ok": true,
+          "actual": "409 该账号已存在"
+        },
+        {
+          "label": "管理员不能停用当前登录的自己（403）",
+          "ok": true,
+          "actual": "403 不能停用当前登录的管理员账号"
+        }
+      ],
+      "data": {
+        "userId": 11
+      }
+    },
+    {
+      "id": "S09",
+      "title": "越权与非法输入边界",
+      "dataset": {
+        "account": "student01 / student02 / runner03",
+        "input": "错误手机号、空宿舍、不存在单号、跨用户读取"
+      },
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "label": "未登录访问订单接口返回 401",
+          "ok": true,
+          "actual": "401 请先登录"
+        },
+        {
+          "label": "手机号格式错误返回 400",
+          "ok": true,
+          "actual": "400 请填写 11 位收件电话"
+        },
+        {
+          "label": "宿舍地址为空返回 400",
+          "ok": true,
+          "actual": "400 请填写宿舍 / 楼栋房号"
+        },
+        {
+          "label": "不存在的快递单号返回 404",
+          "ok": true,
+          "actual": "404 未找到对应包裹，请先由站点登记入库"
+        },
+        {
+          "label": "学生读取他人订单返回 404（不泄露资源）",
+          "ok": true,
+          "actual": "404 订单不存在或无权查看"
+        },
+        {
+          "label": "学生调用代取员接单接口返回 403",
+          "ok": true,
+          "actual": "403 仅代取员可接单"
+        },
+        {
+          "label": "代取员调用包裹登记接口返回 403",
+          "ok": true,
+          "actual": "403 仅站点员可登记包裹"
+        },
+        {
+          "label": "管理员停用自己被拒绝（403）",
+          "ok": true,
+          "actual": "403 不能停用当前登录的管理员账号"
+        },
+        {
+          "label": "以上非法请求均未产生新订单",
+          "ok": true,
+          "actual": "before=17，after=17"
+        }
+      ],
+      "data": {}
+    },
+    {
+      "id": "S10",
+      "title": "重复单号、客户端改价与通知已读",
+      "dataset": {
+        "parcel": "顺丰速运 / 东校区菜鸟驿站 / 大件",
+        "student": "student05（吴同学）"
+      },
+      "passed": true,
+      "error": null,
+      "checks": [
+        {
+          "label": "站点员登记包裹 SF20261224S10 成功",
+          "ok": true,
+          "actual": "201，PK202612240008，状态=已登记"
+        },
+        {
+          "label": "重复快递单号登记返回 409",
+          "ok": true,
+          "actual": "409 该快递单号已登记，请勿重复录入"
+        },
+        {
+          "label": "student05 下单成功，状态待派单",
+          "ok": true,
+          "actual": "DD202612240009，待派单，fee=4"
+        },
+        {
+          "label": "客户端传入 fee=0.01 被忽略，服务端按大件返回 4.00",
+          "ok": true,
+          "actual": "fee=4"
+        },
+        {
+          "label": "同一包裹已有有效订单时再次申请返回 409",
+          "ok": true,
+          "actual": "409 该包裹已有进行中的代取申请，请勿重复提交"
+        },
+        {
+          "label": "本人重复申请同一包裹也返回 409",
+          "ok": true,
+          "actual": "409 该包裹已有进行中的代取申请，请勿重复提交"
+        },
+        {
+          "label": "代取员接单成功并通知学生",
+          "ok": true,
+          "actual": "200，已派单"
+        },
+        {
+          "label": "下单与接单各新增一条学生通知，接单后再增加 1 条未读",
+          "ok": true,
+          "actual": "2 -> 3 -> 4"
+        },
+        {
+          "label": "他人尝试标记该通知为已读返回 404",
+          "ok": true,
+          "actual": "404 通知不存在"
+        },
+        {
+          "label": "本人标记单条通知后未读数减 1",
+          "ok": true,
+          "actual": "4 -> 3"
+        },
+        {
+          "label": "全部标为已读后未读数为 0",
+          "ok": true,
+          "actual": "0"
+        }
+      ],
+      "data": {
+        "waybill": "SF20261224S10",
+        "parcelId": "PK202612240008",
+        "orderId": "DD202612240009",
+        "student": "student05"
+      }
+    }
+  ]
+}

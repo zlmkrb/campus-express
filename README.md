@@ -16,6 +16,7 @@
 - **双码责任链**：站点交接的 6 位核验码由 HMAC 派生且不落明文；送达取件码只对下单学生返回。
 - **零依赖、可复现**：`node server.js` 一条命令启动；`node --test` 20 项自动测试；`node scripts/browser-check.js` 24 项 Edge 真实浏览器断言。
 - **响应式界面**：15 个页面；1080 px / 760 px 断点；四种视口实测无页面级横向溢出。
+- **可点击工作台统计卡**：待取件 / 进行中 / 历史订单 / 累计费用可直接进入“我的订单”并自动选中对应筛选；代取员、站点员、管理员的统计卡也已接上对应功能页。
 - **完整课程设计材料**：阶段六 UML 设计文档（25 页）、阶段七测试报告（16 页）、阶段八完整课设报告（42 页）、演示脚本与提交指南。
 
 ## 快速开始
@@ -39,6 +40,9 @@ node --test tests/unit.test.js tests/flow.test.js tests/boundary.test.js tests/c
 
 # 24 项 Edge 真实浏览器验收（自启隔离服务，自动清理）
 node scripts/browser-check.js
+
+# 补充：十组场景数据验收（自建数据；10 组 / 124 条断言）
+node scripts/scenario-check.js
 ```
 
 可选环境变量：`PORT`（默认 3000）、`HOST`（默认 `127.0.0.1`，改成 `0.0.0.0` 可供局域网手机访问）、`DB_PATH`（默认 `data/campus-express.db`）、`APP_SECRET`、`SEED_DEMO=0`（不自动种子）。
@@ -96,6 +100,7 @@ campus-express/
 - 服务端：`http` + `crypto` + `node:sqlite`；会话令牌为 HMAC-SHA256；密码使用 PBKDF2-SHA256（120,000 次迭代、随机盐）。
 - 前端：原生 JavaScript ES Module；hash 路由；`data-action` 事件委托；所有服务端文本转义后再插入 DOM。
 - 测试：`node:test`（20 项）；Edge Headless + Chromium DevTools Protocol 的真实浏览器验收（24 项断言、26 张截图）。
+- 补充场景数据：`scripts/scenario-check.js` 自行构造 S01—S10 十组数据，覆盖小/中/大/易碎品、取消后重申、并发抢单、错误核验码/取件码、用户启停、越权和通知已读；**10/10 组、124/124 条断言通过**，记录见 [scenario-check.md](docs/evidence/scenario-check.md)。
 
 ## 文档与交付物
 

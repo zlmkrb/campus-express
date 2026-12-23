@@ -12,6 +12,7 @@
     "dev": "node --watch server.js",
     "seed": "node scripts/reset-demo.js",
     "test": "node --test tests/unit.test.js tests/flow.test.js tests/boundary.test.js tests/concurrency.test.js",
-    "test:e2e": "node scripts/browser-check.js"
+    "test:e2e": "node scripts/browser-check.js",
+    "test:scenarios": "node scripts/scenario-check.js"
   }
 }
