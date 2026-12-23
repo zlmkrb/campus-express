@@ -5,8 +5,8 @@
 
 ![学生工作台](docs/screenshots/02_student_dashboard.png)
 
-> 在线仓库：<https://gitee.com/zlmkrb/campus-express>  
-> 当前 Gitee 仓库为**私有**（平台要求完成 2FA 或绑定可靠第三方账号后才可改公开）；本地仓库、完整 ZIP 与 `git bundle` 可直接提交。详见 [重要信息与提交指南](docs/重要信息与提交指南.md)。
+> **公开在线仓库：<https://github.com/zlmkrb/campus-express>**（匿名可访问，可直接作为“源码仓库链接”提交）  
+> Gitee 镜像：<https://gitee.com/zlmkrb/campus-express>（当前为私有，未作为公开链接；本地仓库、完整 ZIP 与 `git bundle` 也均可提交）。详见 [重要信息与提交指南](docs/重要信息与提交指南.md)。
 
 ## 亮点
 
@@ -119,7 +119,7 @@ campus-express/
 - 不接入真实支付、短信/微信推送、地图定位；取件码/核验码是业务凭证，不是短信验证码。
 - 移动端 390×844 为 Edge 设备视口模拟，不是实体手机；未在 Safari/WebKit 与真实手机实测。
 - 单机单进程部署；未做高并发压力测试、安全渗透测试、长时间稳定性测试。
-- 演示数据全为虚构；Gitee 仓库当前为私有，公开需要账号持有人在 Gitee 完成 2FA 或绑定第三方账号后切换。
+- 演示数据全为虚构；GitHub 仓库为公开仓库；Gitee 镜像当前为私有，公开 Gitee 需要账号持有人在 Gitee 完成 2FA 或绑定第三方账号后切换。
 
 ## 参考与依据
 
