@@ -1,0 +1,248 @@
+{
+  "startedAt": "2026-12-23T13:50:16.916Z",
+  "finishedAt": "2026-12-23T13:50:32.378Z",
+  "baseUrl": "http://127.0.0.1:3385",
+  "browser": "Edg/159.0.4402.78",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "platform": "Win32",
+  "viewports": [
+    "1920×1080",
+    "1366×768",
+    "1024×768",
+    "390×844 (mobile emulation)"
+  ],
+  "checks": [
+    {
+      "name": "学生登录进入工作台",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学生页面提交申请成功生成待派单",
+      "ok": true,
+      "detail": "{\"id\":\"DD202612230007\",\"studentId\":1,\"studentName\":\"李同学\",\"phone\":\"13800000201\",\"dorm\":\"12栋305\",\"parcelId\":\"PK202612230001\",\"waybill\":\"SF13800002001\",\"courier\":\"顺丰速运\",\"ptype\":\"小件\",\"station\":\"东校区菜鸟驿站\",\"runnerId\":null,\"runnerName\":null,\"fee\":3,\"status\":\"待派单\",\"pickupCode\":null,\"remark\":\"浏览器端到端验收\",\"createTime\":\"2026-12-23 21:50:19\",\"completeTime\":null,\"parcelStatus\":\"已登记\"}"
+    },
+    {
+      "name": "服务端按小件计价 3.00 元",
+      "ok": true,
+      "detail": "fee=3"
+    },
+    {
+      "name": "代取员接单后订单变为已派单并绑定本人",
+      "ok": true,
+      "detail": "{\"id\":\"DD202612230007\",\"studentId\":1,\"studentName\":\"李同学\",\"phone\":\"13800000201\",\"dorm\":\"12栋305\",\"parcelId\":\"PK202612230001\",\"waybill\":\"SF13800002001\",\"courier\":\"顺丰速运\",\"ptype\":\"小件\",\"station\":\"东校区菜鸟驿站\",\"runnerId\":2,\"runnerName\":\"王代取\",\"fee\":3,\"status\":\"已派单\",\"pickupCode\":null,\"remark\":\"浏览器端到端验收\",\"createTime\":\"2026-12-23 21:50:19\",\"completeTime\":null,\"parcelStatus\":\"已登记\",\"dispatch\":{\"id\":7,\"time\":\"2026-12-23 21:50:20\",\"status\":\"已派单\",\"runnerName\":\"王代取\"},\"handovers\":[],\"bill\":null}"
+    },
+    {
+      "name": "站点确认后弹出 6 位核验码",
+      "ok": true,
+      "detail": "verifyCode=394570"
+    },
+    {
+      "name": "核验弹窗预填订单包裹单号且允许修改",
+      "ok": true,
+      "detail": "SF13800002001"
+    },
+    {
+      "name": "核验通过后订单进入中转中",
+      "ok": true,
+      "detail": "中转中"
+    },
+    {
+      "name": "送达后取件码只对下单学生可见",
+      "ok": true,
+      "detail": "pickupCode=676939"
+    },
+    {
+      "name": "学生凭码签收后自动生成待结算账单",
+      "ok": true,
+      "detail": "orderId=DD202612230007"
+    },
+    {
+      "name": "管理员端可看到待结算账单",
+      "ok": true,
+      "detail": "{\"id\":\"JS202612230001\",\"orderId\":\"DD202612230007\",\"studentName\":\"李同学\",\"runnerName\":\"王代取\",\"fee\":3,\"runnerShare\":2.4,\"platformFee\":0.6,\"status\":\"待结算\",\"createTime\":\"2026-12-23 21:50:24\",\"settleTime\":null}"
+    },
+    {
+      "name": "管理员确认结算后账单已结算",
+      "ok": true,
+      "detail": "billId=JS202612230001"
+    },
+    {
+      "name": "1920×1080 管理员工作台 无页面级横向溢出",
+      "ok": true,
+      "detail": "{\"innerWidth\":1920,\"clientWidth\":1920,\"scrollWidth\":1920,\"bodyWidth\":1920}"
+    },
+    {
+      "name": "1920×1080 工作台展示四张统计卡",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366×768 学生工作台 无页面级横向溢出",
+      "ok": true,
+      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1366}"
+    },
+    {
+      "name": "1366×768 接单大厅 无页面级横向溢出",
+      "ok": true,
+      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1366}"
+    },
+    {
+      "name": "1366×768 站点包裹登记 无页面级横向溢出",
+      "ok": true,
+      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1366}"
+    },
+    {
+      "name": "1366×768 用户权限管理 无页面级横向溢出",
+      "ok": true,
+      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1366}"
+    },
+    {
+      "name": "1024×768 发起代取申请 无页面级横向溢出",
+      "ok": true,
+      "detail": "{\"innerWidth\":1024,\"clientWidth\":1024,\"scrollWidth\":1024,\"bodyWidth\":1024}"
+    },
+    {
+      "name": "1024×768 取件码签收 无页面级横向溢出",
+      "ok": true,
+      "detail": "{\"innerWidth\":1024,\"clientWidth\":1024,\"scrollWidth\":1024,\"bodyWidth\":1024}"
+    },
+    {
+      "name": "390×844 学生工作台 无页面级横向溢出",
+      "ok": true,
+      "detail": "{\"innerWidth\":390,\"clientWidth\":390,\"scrollWidth\":390,\"bodyWidth\":390}"
+    },
+    {
+      "name": "390×844 菜单按钮可打开抽屉导航",
+      "ok": true,
+      "detail": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    {
+      "name": "390×844 我的订单 无页面级横向溢出",
+      "ok": true,
+      "detail": "{\"innerWidth\":390,\"clientWidth\":390,\"scrollWidth\":390,\"bodyWidth\":390}"
+    },
+    {
+      "name": "390×844 取件码签收 无页面级横向溢出",
+      "ok": true,
+      "detail": "{\"innerWidth\":390,\"clientWidth\":390,\"scrollWidth\":390,\"bodyWidth\":390}"
+    },
+    {
+      "name": "浏览器控制台未出现 JS 异常或网络 4xx/5xx",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01_login.png",
+      "path": "docs/screenshots/01_login.png"
+    },
+    {
+      "name": "02_student_dashboard.png",
+      "path": "docs/screenshots/02_student_dashboard.png"
+    },
+    {
+      "name": "03_student_apply_created.png",
+      "path": "docs/screenshots/03_student_apply_created.png"
+    },
+    {
+      "name": "04_runner_hall.png",
+      "path": "docs/screenshots/04_runner_hall.png"
+    },
+    {
+      "name": "05_station_handover.png",
+      "path": "docs/screenshots/05_station_handover.png"
+    },
+    {
+      "name": "06_station_verify_code.png",
+      "path": "docs/screenshots/06_station_verify_code.png"
+    },
+    {
+      "name": "07_runner_handover.png",
+      "path": "docs/screenshots/07_runner_handover.png"
+    },
+    {
+      "name": "08_student_pickup.png",
+      "path": "docs/screenshots/08_student_pickup.png"
+    },
+    {
+      "name": "09_student_signed.png",
+      "path": "docs/screenshots/09_student_signed.png"
+    },
+    {
+      "name": "10_admin_settlement_pending.png",
+      "path": "docs/screenshots/10_admin_settlement_pending.png"
+    },
+    {
+      "name": "11_admin_settlement_settled.png",
+      "path": "docs/screenshots/11_admin_settlement_settled.png"
+    },
+    {
+      "name": "12_admin_orders.png",
+      "path": "docs/screenshots/12_admin_orders.png"
+    },
+    {
+      "name": "13_admin_notice.png",
+      "path": "docs/screenshots/13_admin_notice.png"
+    },
+    {
+      "name": "compat_1920_login.png",
+      "path": "docs/screenshots/compat_1920_login.png"
+    },
+    {
+      "name": "compat_1920_admin_dashboard.png",
+      "path": "docs/screenshots/compat_1920_admin_dashboard.png"
+    },
+    {
+      "name": "compat_1366_student_dashboard.png",
+      "path": "docs/screenshots/compat_1366_student_dashboard.png"
+    },
+    {
+      "name": "compat_1366_runner_hall.png",
+      "path": "docs/screenshots/compat_1366_runner_hall.png"
+    },
+    {
+      "name": "compat_1366_station_parcels.png",
+      "path": "docs/screenshots/compat_1366_station_parcels.png"
+    },
+    {
+      "name": "compat_1366_admin_users.png",
+      "path": "docs/screenshots/compat_1366_admin_users.png"
+    },
+    {
+      "name": "compat_1024_student_apply.png",
+      "path": "docs/screenshots/compat_1024_student_apply.png"
+    },
+    {
+      "name": "compat_1024_student_pickup.png",
+      "path": "docs/screenshots/compat_1024_student_pickup.png"
+    },
+    {
+      "name": "compat_390_login.png",
+      "path": "docs/screenshots/compat_390_login.png"
+    },
+    {
+      "name": "compat_390_student_dashboard.png",
+      "path": "docs/screenshots/compat_390_student_dashboard.png"
+    },
+    {
+      "name": "compat_390_menu_open.png",
+      "path": "docs/screenshots/compat_390_menu_open.png"
+    },
+    {
+      "name": "compat_390_student_orders.png",
+      "path": "docs/screenshots/compat_390_student_orders.png"
+    },
+    {
+      "name": "compat_390_student_pickup.png",
+      "path": "docs/screenshots/compat_390_student_pickup.png"
+    }
+  ],
+  "orderId": "DD202612230007",
+  "verifyCode": "394570",
+  "pickupCode": "676939",
+  "passed": 24,
+  "total": 24,
+  "consoleErrors": []
+}
