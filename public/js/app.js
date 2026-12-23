@@ -96,7 +96,9 @@ const STATUS_TONE = {
 let routeSequence = 0;
 let lastRenderedPath = '';
 let loginTab = 'login';
+let loginRemember = true;
 let loginDraft = { account: 'student01', password: 'Cx@123456' };
+const DEMO_ACCOUNTS = ['student01', 'runner03', 'station02', 'admin01'];
 let applyDraft = { parcelId: '', dorm: '', remark: '', phone: '' };
 const filters = {
   studentOrders: { status: '', keyword: '' },
@@ -377,11 +379,15 @@ function loginFormHtml() {
           <button class="password-toggle" type="button" data-action="toggle-password">显示</button>
         </div>
       </div>
+      <div class="login-options">
+        <label class="checkbox-label"><input type="checkbox" name="rememberAccount" ${loginRemember ? 'checked' : ''}><span>记住账号</span></label>
+        <button class="btn-link" type="button" data-action="forgot-password">忘记密码？</button>
+      </div>
       <div class="form-error" data-role="form-error" role="alert"></div>
       <button class="btn btn-primary btn-wide" type="submit">登 录</button>
     </form>
     <div class="auth-demo">
-      <div class="hint">演示账号（统一密码 Cx@123456）</div>
+      <div class="hint">演示账号 · 点击即登录（统一密码 Cx@123456）</div>
       <div class="demo-chips">
         ${[
           ['student01', '学生 · 李同学'],
@@ -426,6 +432,36 @@ function registerFormHtml(meta) {
       <div class="form-error" data-role="form-error" role="alert"></div>
       <button class="btn btn-primary btn-wide" type="submit">注册并登录</button>
     </form>`;
+}
+
+function loginLandingPath() {
+  const wanted = currentPath();
+  return allowedPaths().has(wanted) ? wanted : '/dashboard';
+}
+
+function restoreLoginPrefs() {
+  try {
+    const saved = localStorage.getItem('ce_last_account');
+    if (saved) {
+      loginDraft.account = saved;
+      loginDraft.password = DEMO_ACCOUNTS.includes(saved) ? 'Cx@123456' : '';
+      loginRemember = true;
+    }
+  } catch {
+    // 浏览器的 localStorage 可能被禁用，不影响默认演示账号。
+  }
+}
+
+function openForgotPasswordModal() {
+  openModal('忘记密码', `
+    <div class="inline-note">当前是课程演示版，未接入短信/邮箱找回。请让管理员账号 <strong>admin01</strong> 登录后，在 <strong>用户权限管理 → 编辑</strong> 中为账号设置新密码（密码至少 8 位）。</div>
+    <div class="detail-grid">
+      <div><span>演示管理员账号</span><strong>admin01</strong></div>
+      <div><span>演示管理员密码</span><strong>Cx@123456</strong></div>
+    </div>
+    <p class="hint">如果是演示数据被改乱，也可以运行 <span class="mono">node scripts/reset-demo.js</span> 恢复初始密码 Cx@123456。</p>
+    <div class="form-actions"><button class="btn" type="button" data-action="modal-close">知道了</button></div>
+  `);
 }
 
 async function renderRoute() {
@@ -1128,8 +1164,15 @@ async function handleSubmit(event) {
       const data = await request('POST', '/api/auth/login', { account, password });
       state.user = data.user;
       state.unread = data.unreadNotices;
+      loginRemember = form.elements.rememberAccount ? form.elements.rememberAccount.checked : true;
+      try {
+        if (loginRemember) localStorage.setItem('ce_last_account', account);
+        else localStorage.removeItem('ce_last_account');
+      } catch {
+        // localStorage 不可用时不影响登录。
+      }
       showToast(`登录成功，欢迎 ${data.user.name}`);
-      go('/dashboard');
+      go(loginLandingPath());
     } catch (error) {
       setFormError(form, error.message);
     } finally {
@@ -1156,8 +1199,11 @@ async function handleSubmit(event) {
       const result = await request('POST', '/api/auth/register', data);
       state.user = result.user;
       state.unread = result.unreadNotices;
+      loginRemember = true;
+      loginDraft = { account: data.account, password: '' };
+      try { localStorage.setItem('ce_last_account', data.account); } catch { /* ignore */ }
       showToast('注册成功，已登录');
-      go('/dashboard');
+      go(loginLandingPath());
     } catch (error) {
       setFormError(form, error.message);
     } finally {
@@ -1397,6 +1443,10 @@ async function handleClick(event) {
     renderLogin();
     return;
   }
+  if (action === 'forgot-password') {
+    openForgotPasswordModal();
+    return;
+  }
   if (action === 'fill-demo') {
     const account = actionEl.dataset.account || 'student01';
     const accountInput = document.getElementById('login-account');
@@ -1404,7 +1454,8 @@ async function handleClick(event) {
     if (accountInput) accountInput.value = account;
     if (passwordInput) passwordInput.value = 'Cx@123456';
     loginDraft = { account, password: 'Cx@123456' };
-    showToast(`已填入演示账号 ${account}`);
+    const loginForm = document.querySelector('form[data-form="login"]');
+    if (loginForm) loginForm.requestSubmit();
     return;
   }
   if (action === 'toggle-password') {
@@ -1651,6 +1702,7 @@ async function boot() {
   }
   if (state.user) await renderRoute();
   else {
+    restoreLoginPrefs();
     if (!location.hash || location.hash === '#') history.replaceState(null, '', '#/dashboard');
     renderLogin();
   }
