@@ -4,6 +4,7 @@ data/*.db-*
 data/.secret
 .env
 *.log
+!docs/evidence/*.log
 .DS_Store
 Thumbs.db
 coverage/
