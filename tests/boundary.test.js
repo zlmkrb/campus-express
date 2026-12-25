@@ -180,6 +180,26 @@ test('注册校验、登录、并防止禁用或篡改管理员自身', async ()
   assert.equal((await ctx.api('POST', '/api/auth/login', {
     body: { account: 'newstudent', password: 'Abcdef12' },
   })).status, 200);
+  const renamed = await ctx.api('PATCH', '/api/auth/nickname', {
+    token: newToken,
+    body: { nickname: '  夜跑小鹿  ' },
+  });
+  assert.equal(renamed.status, 200);
+  assert.equal(renamed.body.data.user.name, '夜跑小鹿');
+  assert.equal((await ctx.api('GET', '/api/auth/me', { token: newToken })).body.data.user.name, '夜跑小鹿');
+  const loginRenamed = await ctx.api('POST', '/api/auth/login', {
+    body: { account: 'newstudent', password: 'Abcdef12' },
+  });
+  assert.equal(loginRenamed.body.data.user.name, '夜跑小鹿');
+  assert.equal((await ctx.api('PATCH', '/api/auth/nickname', {
+    token: newToken,
+    body: { nickname: '   ' },
+  })).status, 400);
+  assert.equal((await ctx.api('PATCH', '/api/auth/nickname', {
+    token: newToken,
+    body: { nickname: '长'.repeat(31) },
+  })).status, 400);
+  assert.equal((await ctx.api('GET', '/api/auth/me', { token: newToken })).body.data.user.name, '夜跑小鹿');
 
   const selfStop = await ctx.api('PATCH', '/api/users/5', { token: admin, body: { status: '停用' } });
   assert.equal(selfStop.status, 403);

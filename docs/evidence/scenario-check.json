@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-23T16:59:50.010Z",
-  "finishedAt": "2026-12-23T16:59:50.593Z",
+  "startedAt": "2026-12-25T06:12:58.995Z",
+  "finishedAt": "2026-12-25T06:13:00.670Z",
   "database": "隔离临时 SQLite 数据库（由 startIsolatedServer 创建，测试后销毁）",
   "totalDatasets": 10,
   "passedDatasets": 10,
@@ -22,12 +22,12 @@
         {
           "label": "站点员登记包裹 SF20261224S01 成功",
           "ok": true,
-          "actual": "201，PK202612240001，状态=已登记"
+          "actual": "201，PK202612250001，状态=已登记"
         },
         {
           "label": "student01 下单成功，状态待派单",
           "ok": true,
-          "actual": "DD202612240001，待派单，fee=3"
+          "actual": "DD202612250001，待派单，fee=3"
         },
         {
           "label": "按小件计价 3.00 元",
@@ -42,7 +42,7 @@
         {
           "label": "站点交接确认后状态待核验，返回 6 位核验码",
           "ok": true,
-          "actual": "待核验，verifyCode=773138"
+          "actual": "待核验，verifyCode=910499"
         },
         {
           "label": "包裹状态同步为已交接，存在站点交接记录",
@@ -67,7 +67,7 @@
         {
           "label": "送达后取件码为 6 位，且只对下单学生可见",
           "ok": true,
-          "actual": "student pickupCode=693929"
+          "actual": "student pickupCode=849486"
         },
         {
           "label": "代取员查看同一订单时取件码为 null",
@@ -92,7 +92,7 @@
         {
           "label": "completeTime 已写入",
           "ok": true,
-          "actual": "2026-12-24 00:59:50"
+          "actual": "2026-12-25 14:12:59"
         },
         {
           "label": "一单一结：同一订单仅 1 张账单",
@@ -117,13 +117,13 @@
       ],
       "data": {
         "waybill": "SF20261224S01",
-        "parcelId": "PK202612240001",
-        "orderId": "DD202612240001",
+        "parcelId": "PK202612250001",
+        "orderId": "DD202612250001",
         "student": "student01",
         "runner": "runner03",
-        "verifyCode": "773138",
-        "pickupCode": "693929",
-        "billId": "JS202612240001"
+        "verifyCode": "910499",
+        "pickupCode": "849486",
+        "billId": "JS202612250001"
       }
     },
     {
@@ -140,12 +140,12 @@
         {
           "label": "站点员登记包裹 SF20261224S02 成功",
           "ok": true,
-          "actual": "201，PK202612240002，状态=已登记"
+          "actual": "201，PK202612250002，状态=已登记"
         },
         {
           "label": "student02 下单成功，状态待派单",
           "ok": true,
-          "actual": "DD202612240002，待派单，fee=3.5"
+          "actual": "DD202612250002，待派单，fee=3.5"
         },
         {
           "label": "按中件计价 3.50 元",
@@ -160,7 +160,7 @@
         {
           "label": "站点交接确认后状态待核验，返回 6 位核验码",
           "ok": true,
-          "actual": "待核验，verifyCode=887451"
+          "actual": "待核验，verifyCode=074889"
         },
         {
           "label": "包裹状态同步为已交接，存在站点交接记录",
@@ -185,7 +185,7 @@
         {
           "label": "送达后取件码为 6 位，且只对下单学生可见",
           "ok": true,
-          "actual": "student pickupCode=603018"
+          "actual": "student pickupCode=942285"
         },
         {
           "label": "代取员查看同一订单时取件码为 null",
@@ -210,7 +210,7 @@
         {
           "label": "completeTime 已写入",
           "ok": true,
-          "actual": "2026-12-24 00:59:50"
+          "actual": "2026-12-25 14:12:59"
         },
         {
           "label": "一单一结：同一订单仅 1 张账单",
@@ -235,13 +235,13 @@
       ],
       "data": {
         "waybill": "SF20261224S02",
-        "parcelId": "PK202612240002",
-        "orderId": "DD202612240002",
+        "parcelId": "PK202612250002",
+        "orderId": "DD202612250002",
         "student": "student02",
         "runner": "runner07",
-        "verifyCode": "887451",
-        "pickupCode": "603018",
-        "billId": "JS202612240002"
+        "verifyCode": "074889",
+        "pickupCode": "942285",
+        "billId": "JS202612250002"
       }
     },
     {
@@ -258,12 +258,12 @@
         {
           "label": "站点员登记包裹 SF20261224S03 成功",
           "ok": true,
-          "actual": "201，PK202612240003，状态=已登记"
+          "actual": "201，PK202612250003，状态=已登记"
         },
         {
           "label": "student03 下单成功，状态待派单",
           "ok": true,
-          "actual": "DD202612240003，待派单，fee=4"
+          "actual": "DD202612250003，待派单，fee=4"
         },
         {
           "label": "按大件计价 4.00 元",
@@ -278,7 +278,7 @@
         {
           "label": "站点交接确认后状态待核验，返回 6 位核验码",
           "ok": true,
-          "actual": "待核验，verifyCode=123118"
+          "actual": "待核验，verifyCode=964488"
         },
         {
           "label": "包裹状态同步为已交接，存在站点交接记录",
@@ -303,7 +303,7 @@
         {
           "label": "送达后取件码为 6 位，且只对下单学生可见",
           "ok": true,
-          "actual": "student pickupCode=308521"
+          "actual": "student pickupCode=421505"
         },
         {
           "label": "代取员查看同一订单时取件码为 null",
@@ -328,7 +328,7 @@
         {
           "label": "completeTime 已写入",
           "ok": true,
-          "actual": "2026-12-24 00:59:50"
+          "actual": "2026-12-25 14:12:59"
         },
         {
           "label": "一单一结：同一订单仅 1 张账单",
@@ -353,13 +353,13 @@
       ],
       "data": {
         "waybill": "SF20261224S03",
-        "parcelId": "PK202612240003",
-        "orderId": "DD202612240003",
+        "parcelId": "PK202612250003",
+        "orderId": "DD202612250003",
         "student": "student03",
         "runner": "runner03",
-        "verifyCode": "123118",
-        "pickupCode": "308521",
-        "billId": "JS202612240003"
+        "verifyCode": "964488",
+        "pickupCode": "421505",
+        "billId": "JS202612250003"
       }
     },
     {
@@ -375,12 +375,12 @@
         {
           "label": "站点员登记包裹 SF20261224S04 成功",
           "ok": true,
-          "actual": "201，PK202612240004，状态=已登记"
+          "actual": "201，PK202612250004，状态=已登记"
         },
         {
           "label": "student04 下单成功，状态待派单",
           "ok": true,
-          "actual": "DD202612240004，待派单，fee=4"
+          "actual": "DD202612250004，待派单，fee=4"
         },
         {
           "label": "易碎品按 4.00 元计价",
@@ -400,7 +400,7 @@
         {
           "label": "同一包裹可重新提交新订单且旧订单仍为已取消",
           "ok": true,
-          "actual": "201，DD202612240005"
+          "actual": "201，DD202612250005"
         },
         {
           "label": "旧订单仍可查询且保持已取消",
@@ -410,10 +410,10 @@
       ],
       "data": {
         "waybill": "SF20261224S04",
-        "parcelId": "PK202612240004",
-        "orderId": "DD202612240005",
+        "parcelId": "PK202612250004",
+        "orderId": "DD202612250005",
         "student": "student04",
-        "cancelledOrderId": "DD202612240004"
+        "cancelledOrderId": "DD202612250004"
       }
     },
     {
@@ -430,12 +430,12 @@
         {
           "label": "站点员登记包裹 SF20261224S05 成功",
           "ok": true,
-          "actual": "201，PK202612240005，状态=已登记"
+          "actual": "201，PK202612250005，状态=已登记"
         },
         {
           "label": "student05 下单成功，状态待派单",
           "ok": true,
-          "actual": "DD202612240006，待派单，fee=3"
+          "actual": "DD202612250006，待派单，fee=3"
         },
         {
           "label": "并发接单恰好一个成功、一个 409 冲突",
@@ -450,7 +450,7 @@
         {
           "label": "订单详情只出现一条派单记录",
           "ok": true,
-          "actual": "{\"id\":10,\"time\":\"2026-12-24 00:59:50\",\"status\":\"已派单\",\"runnerName\":\"王代取\"}"
+          "actual": "{\"id\":10,\"time\":\"2026-12-25 14:12:59\",\"status\":\"已派单\",\"runnerName\":\"王代取\"}"
         },
         {
           "label": "dispatch 表内该订单只有 1 行（唯一约束）",
@@ -465,8 +465,8 @@
       ],
       "data": {
         "waybill": "SF20261224S05",
-        "parcelId": "PK202612240005",
-        "orderId": "DD202612240006",
+        "parcelId": "PK202612250005",
+        "orderId": "DD202612250006",
         "student": "student05",
         "winner": "runner03（王代取）"
       }
@@ -485,12 +485,12 @@
         {
           "label": "站点员登记包裹 SF20261224S06 成功",
           "ok": true,
-          "actual": "201，PK202612240006，状态=已登记"
+          "actual": "201，PK202612250006，状态=已登记"
         },
         {
           "label": "student04 下单成功，状态待派单",
           "ok": true,
-          "actual": "DD202612240007，待派单，fee=3.5"
+          "actual": "DD202612250007，待派单，fee=3.5"
         },
         {
           "label": "runner03 接单成功，状态已派单",
@@ -500,7 +500,7 @@
         {
           "label": "站点交接确认后状态待核验，返回 6 位核验码",
           "ok": true,
-          "actual": "待核验，verifyCode=859285"
+          "actual": "待核验，verifyCode=327660"
         },
         {
           "label": "包裹状态同步为已交接，存在站点交接记录",
@@ -545,11 +545,11 @@
       ],
       "data": {
         "waybill": "SF20261224S06",
-        "parcelId": "PK202612240006",
-        "orderId": "DD202612240007",
+        "parcelId": "PK202612250006",
+        "orderId": "DD202612250007",
         "student": "student04",
         "runner": "runner03",
-        "verifyCode": "859285"
+        "verifyCode": "327660"
       }
     },
     {
@@ -566,12 +566,12 @@
         {
           "label": "站点员登记包裹 SF20261224S07 成功",
           "ok": true,
-          "actual": "201，PK202612240007，状态=已登记"
+          "actual": "201，PK202612250007，状态=已登记"
         },
         {
           "label": "student03 下单成功，状态待派单",
           "ok": true,
-          "actual": "DD202612240008，待派单，fee=3"
+          "actual": "DD202612250008，待派单，fee=3"
         },
         {
           "label": "runner07 接单成功，状态已派单",
@@ -581,7 +581,7 @@
         {
           "label": "站点交接确认后状态待核验，返回 6 位核验码",
           "ok": true,
-          "actual": "待核验，verifyCode=479618"
+          "actual": "待核验，verifyCode=916113"
         },
         {
           "label": "包裹状态同步为已交接，存在站点交接记录",
@@ -601,7 +601,7 @@
         {
           "label": "取件码只对下单学生返回，代取员/管理员为 null",
           "ok": true,
-          "actual": "student=678185，runner=null，admin=null"
+          "actual": "student=328250，runner=null，admin=null"
         },
         {
           "label": "错误取件码签收返回 400 且提示取件码错误",
@@ -621,17 +621,17 @@
         {
           "label": "签收后 complete_time 与包裹已签收",
           "ok": true,
-          "actual": "2026-12-24 00:59:50，已签收"
+          "actual": "2026-12-25 14:13:00，已签收"
         }
       ],
       "data": {
         "waybill": "SF20261224S07",
-        "parcelId": "PK202612240007",
-        "orderId": "DD202612240008",
+        "parcelId": "PK202612250007",
+        "orderId": "DD202612250008",
         "student": "student03",
         "runner": "runner07",
-        "verifyCode": "479618",
-        "pickupCode": "678185"
+        "verifyCode": "916113",
+        "pickupCode": "328250"
       }
     },
     {
@@ -764,7 +764,7 @@
         {
           "label": "站点员登记包裹 SF20261224S10 成功",
           "ok": true,
-          "actual": "201，PK202612240008，状态=已登记"
+          "actual": "201，PK202612250008，状态=已登记"
         },
         {
           "label": "重复快递单号登记返回 409",
@@ -774,7 +774,7 @@
         {
           "label": "student05 下单成功，状态待派单",
           "ok": true,
-          "actual": "DD202612240009，待派单，fee=4"
+          "actual": "DD202612250009，待派单，fee=4"
         },
         {
           "label": "客户端传入 fee=0.01 被忽略，服务端按大件返回 4.00",
@@ -819,8 +819,8 @@
       ],
       "data": {
         "waybill": "SF20261224S10",
-        "parcelId": "PK202612240008",
-        "orderId": "DD202612240009",
+        "parcelId": "PK202612250008",
+        "orderId": "DD202612250009",
         "student": "student05"
       }
     }

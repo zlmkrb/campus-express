@@ -18,7 +18,7 @@ import { countUnreadNotices, listNotices, markAllNoticesRead, markNoticeRead } f
 import { createOrder, getOrderDetail, listOrders, acceptOrder, cancelOrder, deliverOrder, signOrder, stationConfirmOrder, verifyOrder } from './orders.js';
 import { createParcel, listAvailableParcels, listParcels } from './parcels.js';
 import { seedDemoData } from './seed.js';
-import { authenticate, createUser, listUsers, toPublicUser, updateUser } from './users.js';
+import { authenticate, createUser, listUsers, toPublicUser, updateOwnNickname, updateUser } from './users.js';
 import { assertRole } from './util.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -177,6 +177,11 @@ async function handleApi(req, res, url, db, secret) {
       ok: true,
       data: { user, unreadNotices: countUnreadNotices(db, user.id) },
     });
+  }
+  if (method === 'PATCH' && pathname === '/api/auth/nickname') {
+    const body = await readJson(req);
+    const updated = updateOwnNickname(db, user, body);
+    return sendJson(res, 200, { ok: true, data: { user: updated } });
   }
 
   if (method === 'GET' && pathname === '/api/dashboard') {

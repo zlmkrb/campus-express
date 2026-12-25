@@ -37,7 +37,7 @@ function validatePhone(phone, required = false) {
 }
 
 export function createUser(db, input, options = {}) {
-  const name = requiredText(input.name, '姓名', 30);
+  const name = requiredText(input.name, '昵称', 30);
   const account = cleanText(input.account);
   if (!ACCOUNT_RE.test(account)) throw badRequest('账号须为 4-30 位字母、数字、下划线、点或短横线');
   const role = cleanText(input.role) || '学生';
@@ -108,7 +108,7 @@ export function updateUser(db, actor, userId, patch) {
     password: null,
   };
 
-  if (Object.hasOwn(patch, 'name')) next.name = requiredText(patch.name, '姓名', 30);
+  if (Object.hasOwn(patch, 'name')) next.name = requiredText(patch.name, '昵称', 30);
   if (Object.hasOwn(patch, 'phone')) next.phone = validatePhone(patch.phone, false);
   if (Object.hasOwn(patch, 'role')) {
     validateRole(patch.role);
@@ -168,4 +168,17 @@ export function updateUser(db, actor, userId, patch) {
   values.push(target.user_id);
   db.prepare(`UPDATE user SET ${fields.join(', ')} WHERE user_id = ?`).run(...values);
   return toPublicUser(getUserRow(db, target.user_id));
+}
+
+/**
+ * 让已登录用户自行设置昵称。
+ * 系统的 name 列保存的是展示用昵称（不涉及实名认证），不改变账号、角色和手机号。
+ */
+export function updateOwnNickname(db, actor, input = {}) {
+  if (!actor) throw unauthorized('请先登录');
+  const current = getUserRow(db, actor.id);
+  if (!current) throw notFound('用户不存在');
+  const nickname = requiredText(input.nickname ?? input.name, '昵称', 30).replace(/\s+/g, ' ');
+  db.prepare('UPDATE user SET name = ? WHERE user_id = ?').run(nickname, current.user_id);
+  return toPublicUser(getUserRow(db, current.user_id));
 }

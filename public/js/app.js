@@ -312,6 +312,7 @@ function shellHtml(path, contentHtml) {
         ${nav.map((item) => `<a href="#${item.path}" class="${item.path === path ? 'active' : ''}"${item.path === path ? ' aria-current="page"' : ''}>${icon(item.icon, 17)}<span class="nav-label">${esc(item.label)}</span></a>`).join('')}
       </nav>
       <div class="side-footer">
+        <button class="logout-btn" type="button" data-action="edit-nickname">${icon('edit', 16)}<span>修改昵称</span></button>
         <button class="logout-btn" type="button" data-action="logout">${icon('logout', 16)}<span>退出登录</span></button>
       </div>
     </aside>
@@ -405,8 +406,8 @@ function registerFormHtml(meta) {
     <form data-form="register" novalidate>
       <div class="form-grid">
         <div class="field">
-          <label for="reg-name" class="required">姓名</label>
-          <input id="reg-name" class="input" type="text" name="name" maxlength="30" required placeholder="如：李同学">
+          <label for="reg-name" class="required">昵称</label>
+          <input id="reg-name" class="input" type="text" name="name" maxlength="30" required placeholder="昵称可自取，如：快递小达人">
         </div>
         <div class="field">
           <label for="reg-account" class="required">账号</label>
@@ -432,6 +433,20 @@ function registerFormHtml(meta) {
       <div class="form-error" data-role="form-error" role="alert"></div>
       <button class="btn btn-primary btn-wide" type="submit">注册并登录</button>
     </form>`;
+}
+
+function openNicknameModal() {
+  const current = esc(state.user?.name || '');
+  openModal('修改昵称', `<form data-form="nickname" novalidate>
+    <div class="field">
+      <label for="nickname-input" class="required">新昵称</label>
+      <input id="nickname-input" class="input" type="text" name="nickname" maxlength="30" required value="${current}" placeholder="昵称可自取，如：快递小达人">
+      <p class="hint">1～30 个字符，可随时修改；会显示在侧栏、顶部、订单与交接记录中。账号和角色不会改变。</p>
+    </div>
+    <div class="form-error" data-role="form-error" role="alert"></div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">保存昵称</button><button class="btn" type="button" data-action="modal-close">取消</button></div>
+  </form>`);
+  document.getElementById('nickname-input')?.focus();
 }
 
 function loginLandingPath() {
@@ -997,13 +1012,13 @@ async function renderAdminUsers() {
   pageCache.users = users;
   const filterHtml = `<form class="filter-bar" data-form="users-filter">
     <select class="select" name="role" aria-label="按角色筛选">${options(state.meta?.roles || DEFAULT_META.roles, f.role, '全部角色')}</select>
-    <input class="input grow" type="search" name="keyword" value="${esc(f.keyword)}" placeholder="搜索姓名 / 账号 / 手机号" aria-label="搜索用户">
+    <input class="input grow" type="search" name="keyword" value="${esc(f.keyword)}" placeholder="搜索昵称 / 账号 / 手机号" aria-label="搜索用户">
     <button class="btn" type="submit">${icon('search', 15)}筛选</button>
     <button class="btn btn-link" type="button" data-action="reset-filter" data-filter="users">重置</button>
     <button class="btn btn-primary" type="button" data-action="user-new" style="margin-left:auto">${icon('plus', 15)}新增用户</button>
   </form>`;
   const rows = users.length ? `<div class="table-wrap"><table class="table">
-    <thead><tr><th>编号</th><th>姓名</th><th>账号</th><th>角色</th><th>电话</th><th>注册时间</th><th>状态</th><th>操作</th></tr></thead>
+    <thead><tr><th>编号</th><th>昵称</th><th>账号</th><th>角色</th><th>电话</th><th>注册时间</th><th>状态</th><th>操作</th></tr></thead>
     <tbody>${users.map((user) => `<tr>
       <td class="mono">U${String(user.id).padStart(3, '0')}</td><td class="cell-main">${esc(user.name)}</td><td class="mono">${esc(user.account)}</td><td>${rolePill(user.role)}</td><td class="mono">${esc(maskPhone(user.phone))}</td><td class="mono">${dateOnly(user.createTime)}</td><td>${statusPill(user.status)}</td>
       <td><div class="actions"><button class="btn btn-sm" type="button" data-action="user-edit" data-id="${user.id}">编辑</button>${user.id === state.user.id ? '<button class="btn btn-sm" type="button" disabled title="不能停用当前登录的管理员账号">当前账号</button>' : `<button class="btn btn-sm ${user.status === '正常' ? 'btn-danger' : 'btn-success'}" type="button" data-action="user-toggle" data-id="${user.id}">${user.status === '正常' ? '停用' : '启用'}</button>`}</div></td>
@@ -1132,7 +1147,7 @@ function openUserModal(userId) {
   openModal(editing ? `编辑用户 · ${user.name}` : '新增用户', `<form data-form="user-save" novalidate>
     <input type="hidden" name="userId" value="${editing ? user.id : ''}">
     <div class="form-grid">
-      <div class="field"><label for="user-name" class="required">姓名</label><input id="user-name" class="input" type="text" name="name" maxlength="30" required value="${esc(editing ? user.name : '')}" placeholder="请输入姓名"></div>
+<div class="field"><label for="user-name" class="required">昵称</label><input id="user-name" class="input" type="text" name="name" maxlength="30" required value="${esc(editing ? user.name : '')}" placeholder="请输入昵称"></div>
       ${editing ? `<div class="field"><label>账号</label><input class="input" type="text" value="${esc(user.account)}" disabled></div>` : `<div class="field"><label for="user-account" class="required">账号</label><input id="user-account" class="input" type="text" name="account" maxlength="30" required placeholder="4-30 位字母/数字"></div>`}
       <div class="field"><label for="user-role" class="required">角色</label><select id="user-role" class="select" name="role" required>${options(roles, editing ? user.role : '学生')}</select></div>
       <div class="field"><label for="user-phone">手机号</label><input id="user-phone" class="input" type="tel" name="phone" maxlength="11" value="${esc(editing ? (user.phone || '') : '')}" placeholder="选填，11 位手机号"></div>
@@ -1190,7 +1205,7 @@ async function handleSubmit(event) {
       role: read('role'),
       password: read('password'),
     };
-    if (!data.name || !data.account || !data.password) return setFormError(form, '请填写姓名、账号和密码');
+    if (!data.name || !data.account || !data.password) return setFormError(form, '请填写昵称、账号和密码');
     if (data.password.length < 8) return setFormError(form, '密码长度至少为 8 位');
     if (data.password !== read('password2')) return setFormError(form, '两次输入的密码不一致');
     setFormError(form, '');
@@ -1204,6 +1219,25 @@ async function handleSubmit(event) {
       try { localStorage.setItem('ce_last_account', data.account); } catch { /* ignore */ }
       showToast('注册成功，已登录');
       go(loginLandingPath());
+    } catch (error) {
+      setFormError(form, error.message);
+    } finally {
+      setBusy(submit, false);
+    }
+    return;
+  }
+
+  if (type === 'nickname') {
+    const nickname = form.elements.nickname.value.trim();
+    if (!nickname) return setFormError(form, '请输入昵称');
+    setFormError(form, '');
+    setBusy(submit, true, '保存中…');
+    try {
+      const result = await request('PATCH', '/api/auth/nickname', { nickname });
+      state.user = result.user;
+      closeModal();
+      showToast('昵称已更新');
+      await renderRoute();
     } catch (error) {
       setFormError(form, error.message);
     } finally {
@@ -1308,7 +1342,7 @@ async function handleSubmit(event) {
     if (form.elements.status) payload.status = form.elements.status.value;
     const newPassword = form.elements.password.value;
     if (!editing) payload.account = form.elements.account.value.trim();
-    if (!payload.name) return setFormError(form, '请输入姓名');
+    if (!payload.name) return setFormError(form, '请输入昵称');
     if (!editing && !payload.account) return setFormError(form, '请输入账号');
     if (!editing && newPassword.length < 8) return setFormError(form, '初始密码至少为 8 位');
     if (newPassword && newPassword.length < 8) return setFormError(form, '密码至少为 8 位');
@@ -1464,6 +1498,10 @@ async function handleClick(event) {
     const show = input.type === 'password';
     input.type = show ? 'text' : 'password';
     actionEl.textContent = show ? '隐藏' : '显示';
+    return;
+  }
+  if (action === 'edit-nickname') {
+    openNicknameModal();
     return;
   }
   if (action === 'view-order') {
