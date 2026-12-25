@@ -110,6 +110,7 @@ campus-express/
 | [阶段六_UML设计文档.docx](docs/阶段六_UML设计文档.docx) / [PDF](docs/阶段六_UML设计文档.pdf) | 7 张 UML 图（用例、3 张时序、状态、类、部署）、图—功能对应与自查，25 页 |
 | [阶段七_测试报告.docx](docs/阶段七_测试报告.docx) / [PDF](docs/阶段七_测试报告.pdf) | 22 个功能用例、3 个实现缺陷与 4 个文档问题、兼容性验证，16 页 |
 | [阶段八_完整课设报告.docx](docs/阶段八_完整课设报告.docx) / [PDF](docs/阶段八_完整课设报告.pdf) | 摘要、目录、需求/设计/数据库/界面/UML/实现/测试/总结与数据字典，42 页 |
+| [复现流程文档.docx](docs/复现流程文档.docx) / [PDF](docs/复现流程文档.pdf) / [Markdown](docs/复现流程文档.md) | 面向第一次上手：5 步速通、环境准备、登录、8 步业务演示、自动测试、常见故障与核对清单，13 页 |
 | [课程设计演示脚本.md](docs/课程设计演示脚本.md) | 5～8 分钟演示路线、备选数据、讲解要点与异常分支 |
 | [重要信息与提交指南.md](docs/重要信息与提交指南.md) | 提交截止时间、文件清单、Demo 账号、仓库可见性说明、提交前检查 |
 | [browser-check.json](docs/evidence/browser-check.json) | 浏览器断言原始证据；另有 `browser-check.md` |
