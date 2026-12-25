@@ -1,7 +1,7 @@
 {
-  "startedAt": "2026-12-25T06:12:40.751Z",
-  "finishedAt": "2026-12-25T06:12:54.875Z",
-  "baseUrl": "http://127.0.0.1:3413",
+  "startedAt": "2026-12-25T06:22:04.317Z",
+  "finishedAt": "2026-12-25T06:22:17.967Z",
+  "baseUrl": "http://127.0.0.1:3600",
   "browser": "Edg/159.0.4402.78",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
   "platform": "Win32",
@@ -20,7 +20,7 @@
     {
       "name": "学生页面提交申请成功生成待派单",
       "ok": true,
-      "detail": "{\"id\":\"DD202612250001\",\"studentId\":1,\"studentName\":\"李同学\",\"phone\":\"13800000201\",\"dorm\":\"12栋305\",\"parcelId\":\"PK202612230001\",\"waybill\":\"SF13800002001\",\"courier\":\"顺丰速运\",\"ptype\":\"小件\",\"station\":\"东校区菜鸟驿站\",\"runnerId\":null,\"runnerName\":null,\"fee\":3,\"status\":\"待派单\",\"pickupCode\":null,\"remark\":\"浏览器端到端验收\",\"createTime\":\"2026-12-25 14:12:42\",\"completeTime\":null,\"parcelStatus\":\"已登记\"}"
+      "detail": "{\"id\":\"DD202612250001\",\"studentId\":1,\"studentName\":\"李同学\",\"phone\":\"13800000201\",\"dorm\":\"12栋305\",\"parcelId\":\"PK202612230001\",\"waybill\":\"SF13800002001\",\"courier\":\"顺丰速运\",\"ptype\":\"小件\",\"station\":\"东校区菜鸟驿站\",\"runnerId\":null,\"runnerName\":null,\"fee\":3,\"status\":\"待派单\",\"pickupCode\":null,\"remark\":\"浏览器端到端验收\",\"createTime\":\"2026-12-25 14:22:06\",\"completeTime\":null,\"parcelStatus\":\"已登记\"}"
     },
     {
       "name": "服务端按小件计价 3.00 元",
@@ -30,7 +30,7 @@
     {
       "name": "代取员接单后订单变为已派单并绑定本人",
       "ok": true,
-      "detail": "{\"id\":\"DD202612250001\",\"studentId\":1,\"studentName\":\"李同学\",\"phone\":\"13800000201\",\"dorm\":\"12栋305\",\"parcelId\":\"PK202612230001\",\"waybill\":\"SF13800002001\",\"courier\":\"顺丰速运\",\"ptype\":\"小件\",\"station\":\"东校区菜鸟驿站\",\"runnerId\":2,\"runnerName\":\"王代取\",\"fee\":3,\"status\":\"已派单\",\"pickupCode\":null,\"remark\":\"浏览器端到端验收\",\"createTime\":\"2026-12-25 14:12:42\",\"completeTime\":null,\"parcelStatus\":\"已登记\",\"dispatch\":{\"id\":7,\"time\":\"2026-12-25 14:12:43\",\"status\":\"已派单\",\"runnerName\":\"王代取\"},\"handovers\":[],\"bill\":null}"
+      "detail": "{\"id\":\"DD202612250001\",\"studentId\":1,\"studentName\":\"李同学\",\"phone\":\"13800000201\",\"dorm\":\"12栋305\",\"parcelId\":\"PK202612230001\",\"waybill\":\"SF13800002001\",\"courier\":\"顺丰速运\",\"ptype\":\"小件\",\"station\":\"东校区菜鸟驿站\",\"runnerId\":2,\"runnerName\":\"王代取\",\"fee\":3,\"status\":\"已派单\",\"pickupCode\":null,\"remark\":\"浏览器端到端验收\",\"createTime\":\"2026-12-25 14:22:06\",\"completeTime\":null,\"parcelStatus\":\"已登记\",\"dispatch\":{\"id\":7,\"time\":\"2026-12-25 14:22:07\",\"status\":\"已派单\",\"runnerName\":\"王代取\"},\"handovers\":[],\"bill\":null}"
     },
     {
       "name": "站点确认后弹出 6 位核验码",
@@ -50,7 +50,7 @@
     {
       "name": "送达后取件码只对下单学生可见",
       "ok": true,
-      "detail": "pickupCode=211282"
+      "detail": "pickupCode=312159"
     },
     {
       "name": "学生凭码签收后自动生成待结算账单",
@@ -60,7 +60,7 @@
     {
       "name": "管理员端可看到待结算账单",
       "ok": true,
-      "detail": "{\"id\":\"JS202612250001\",\"orderId\":\"DD202612250001\",\"studentName\":\"李同学\",\"runnerName\":\"王代取\",\"fee\":3,\"runnerShare\":2.4,\"platformFee\":0.6,\"status\":\"待结算\",\"createTime\":\"2026-12-25 14:12:47\",\"settleTime\":null}"
+      "detail": "{\"id\":\"JS202612250001\",\"orderId\":\"DD202612250001\",\"studentName\":\"李同学\",\"runnerName\":\"王代取\",\"fee\":3,\"runnerShare\":2.4,\"platformFee\":0.6,\"status\":\"待结算\",\"createTime\":\"2026-12-25 14:22:10\",\"settleTime\":null}"
     },
     {
       "name": "管理员确认结算后账单已结算",
@@ -70,7 +70,7 @@
     {
       "name": "1920×1080 管理员工作台 无页面级横向溢出",
       "ok": true,
-      "detail": "{\"innerWidth\":1920,\"clientWidth\":1920,\"scrollWidth\":1920,\"bodyWidth\":1920}"
+      "detail": "{\"innerWidth\":1920,\"clientWidth\":1920,\"scrollWidth\":1920,\"bodyWidth\":1745}"
     },
     {
       "name": "1920×1080 工作台展示四张统计卡",
@@ -80,22 +80,22 @@
     {
       "name": "1366×768 学生工作台 无页面级横向溢出",
       "ok": true,
-      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1366}"
+      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1313}"
     },
     {
       "name": "1366×768 接单大厅 无页面级横向溢出",
       "ok": true,
-      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1366}"
+      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1313}"
     },
     {
       "name": "1366×768 站点包裹登记 无页面级横向溢出",
       "ok": true,
-      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1366}"
+      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1313}"
     },
     {
       "name": "1366×768 用户权限管理 无页面级横向溢出",
       "ok": true,
-      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1366}"
+      "detail": "{\"innerWidth\":1366,\"clientWidth\":1366,\"scrollWidth\":1366,\"bodyWidth\":1313}"
     },
     {
       "name": "1024×768 发起代取申请 无页面级横向溢出",
@@ -241,7 +241,7 @@
   ],
   "orderId": "DD202612250001",
   "verifyCode": "910499",
-  "pickupCode": "211282",
+  "pickupCode": "312159",
   "passed": 24,
   "total": 24,
   "consoleErrors": []

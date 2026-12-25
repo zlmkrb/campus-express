@@ -1915,3 +1915,16 @@ svg {
     display: none;
   }
 }
+
+/* ---------- Large-screen readability ---------- */
+/* On big desktop windows the original 12–14px labels looked too small.
+   Scale the whole UI slightly with the viewport and let content use more width. */
+@media (min-width: 1200px) {
+  html { zoom: 1.04; }
+  .page-content { max-width: 1800px; }
+}
+
+@media (min-width: 1440px) { html { zoom: 1.07; } }
+@media (min-width: 1680px) { html { zoom: 1.10; } }
+@media (min-width: 2000px) { html { zoom: 1.14; } }
+@media (min-width: 2400px) { html { zoom: 1.18; } }
